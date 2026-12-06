@@ -1,0 +1,1514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYSHA Events</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f5;
+    color: #333;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    background: #a65d68;
+    color: white;
+    margin: 5px;
+}
+
+button:hover {
+    background: #80434d;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.account-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(120deg, #f8e5df, #f5d2d5);
+}
+
+.account-box {
+    width: 350px;
+    max-width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 15px #c9a6a6;
+}
+
+.account-box h1 {
+    color: #a65d68;
+}
+
+.account-box h2 {
+    margin: 15px 0;
+}
+
+.account-box p {
+    margin-top: 15px;
+}
+
+.account-box a {
+    color: #a65d68;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.account-box button {
+    width: 100%;
+    margin: 10px 0;
+}
+
+#website {
+    display: none;
+}
+
+header {
+    background: #a65d68;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #f0d9d7;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #653d43;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a65d68;
+}
+
+section {
+    padding: 35px 6%;
+}
+
+h2 {
+    color: #a65d68;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hero {
+    min-height: 350px;
+    background: linear-gradient(#0007, #0007),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1400")
+    center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px #ddd;
+    text-align: center;
+    padding-bottom: 15px;
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #a65d68;
+    margin: 12px;
+}
+
+.card p {
+    margin: 8px;
+}
+
+.selected {
+    border: 3px solid #a65d68;
+}
+
+.option-area {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.option-item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.option-item label {
+    display: inline;
+}
+
+.option-item input {
+    width: auto;
+    margin-right: 8px;
+}
+
+.summary {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 2;
+    max-width: 650px;
+    margin: auto;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.summary h3 {
+    color: #a65d68;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+    padding: 5px 0;
+}
+
+.form-box {
+    background: white;
+    padding: 25px;
+    max-width: 600px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+/* ABOUT PAGE */
+
+.about-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+    line-height: 1.8;
+}
+
+.about-content h3 {
+    color: #a65d68;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.about-content p {
+    margin-bottom: 10px;
+}
+
+.about-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.about-card {
+    background: #fff0ed;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.about-card h3 {
+    color: #a65d68;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #713e47;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer a {
+    color: white;
+    margin: 8px;
+}
+
+#receipt {
+    display: none;
+    background: white;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 2px dashed #a65d68;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .summary-line {
+        font-size: 14px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #receipt, #receipt * {
+        visibility: visible;
+    }
+
+    #receipt {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    #receipt button {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="account-page">
+    <div class="account-box">
+        <h1>AYSHA Events</h1>
+        <p>Create Beautiful Memories</p>
+
+        <h2>Login</h2>
+
+        <form onsubmit="login(event)">
+            <input type="email" id="loginEmail"
+            placeholder="Enter Email" required>
+
+            <input type="password" id="loginPassword"
+            placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?
+            <a onclick="showRegister()">Register Here</a>
+        </p>
+    </div>
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div id="registerPage" class="account-page" style="display:none;">
+    <div class="account-box">
+        <h1>AYSHA Events</h1>
+        <h2>Create Account</h2>
+
+        <form onsubmit="register(event)">
+            <input type="text" id="regName"
+            placeholder="Full Name" required>
+
+            <input type="email" id="regEmail"
+            placeholder="Email Address" required>
+
+            <input type="tel" id="regPhone"
+            placeholder="Phone Number" required>
+
+            <input type="password" id="regPassword"
+            placeholder="Create Password" required>
+
+            <input type="password" id="regConfirm"
+            placeholder="Confirm Password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a onclick="showLogin()">Login Here</a>
+        </p>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="website">
+
+<header>
+    <h1>AYSHA Events</h1>
+    <p>Create Beautiful Memories</p>
+    <p id="welcomeUser"></p>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#packages">Packages</a>
+    <a href="#services">Services</a>
+    <a href="#total">Payment</a>
+    <a href="#booking">Booking</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <h1>Make Your Events Special</h1>
+    <p>We make your beautiful moments unforgettable.</p>
+    <button onclick="location.href='#events'">Explore Events</button>
+</section>
+
+<!-- EVENTS -->
+
+<section id="events">
+    <div class="container">
+        <h2>Our Events</h2>
+
+        <div class="cards">
+
+            <div class="card" onclick="chooseEvent('Wedding',50000,this)">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700">
+                <h3>Wedding</h3>
+                <p>₹50,000</p>
+                <button>Select Event</button>
+            </div>
+
+            <div class="card" onclick="chooseEvent('Engagement',20000,this)">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700">
+                <h3>Engagement</h3>
+                <p>₹20,000</p>
+                <button>Select Event</button>
+            </div>
+
+            <div class="card" onclick="chooseEvent('Reception',30000,this)">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700">
+                <h3>Reception</h3>
+                <p>₹30,000</p>
+                <button>Select Event</button>
+            </div>
+
+            <div class="card" onclick="chooseEvent('Baby Shower',15000,this)">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=700">
+                <h3>Baby Shower</h3>
+                <p>₹15,000</p>
+                <button>Select Event</button>
+            </div>
+
+            <div class="card" onclick="chooseEvent('Corporate Event',40000,this)">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=700">
+                <h3>Corporate Event</h3>
+                <p>₹40,000</p>
+                <button>Select Event</button>
+            </div>
+
+            <div class="card" onclick="chooseEvent('Birthday Party',10000,this)">
+                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700">
+                <h3>Birthday Party</h3>
+                <p>₹10,000</p>
+                <button>Select Event</button>
+            </div>
+
+            <div class="card" onclick="chooseEvent('Anniversary',12000,this)">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700">
+                <h3>Anniversary</h3>
+                <p>₹12,000</p>
+                <button>Select Event</button>
+            </div>
+
+        </div>
+
+        <p id="eventMessage" style="text-align:center;margin-top:15px;"></p>
+    </div>
+</section>
+
+<!-- PACKAGES -->
+
+<section id="packages">
+    <div class="container">
+        <h2>Our Packages</h2>
+
+        <div class="cards">
+
+            <div class="card" onclick="choosePackage('Basic',10,this)">
+                <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=700">
+                <h3>Basic Package</h3>
+                <p>10% Discount</p>
+                <button>Select</button>
+            </div>
+
+            <div class="card" onclick="choosePackage('Standard',8,this)">
+                <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700">
+                <h3>Standard Package</h3>
+                <p>8% Discount</p>
+                <button>Select</button>
+            </div>
+
+            <div class="card" onclick="choosePackage('Premium',5,this)">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700">
+                <h3>Premium Package</h3>
+                <p>5% Discount</p>
+                <button>Select</button>
+            </div>
+
+        </div>
+
+        <p id="packageMessage" style="text-align:center;margin-top:15px;"></p>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+    <div class="container">
+        <h2>Our Services</h2>
+
+        <div class="cards">
+
+            <div class="card" onclick="showService('Photography')">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700">
+                <h3>Photography</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Food Catering')">
+                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=700">
+                <h3>Food Catering</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Mehndi')">
+                <img src="https://rouhihenna.com/assets/service-bridal-D3wecO5G.jpg"
+                alt="Bridal Hand Mehndi Design">
+                <h3>Mehndi Designs</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('DJ and Music')">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=700">
+                <h3>DJ and Music</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Decoration')">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700">
+                <h3>Decoration</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Travel')">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=700">
+                <h3>Travel</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Makeup Artist')">
+                <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700">
+                <h3>Makeup Artist</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Event Helpers')">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700">
+                <h3>Event Helpers</h3>
+                <button>View Options</button>
+            </div>
+
+            <div class="card" onclick="showService('Cake')">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700">
+                <h3>Cake</h3>
+                <button>View Options</button>
+            </div>
+
+        </div>
+
+        <div class="option-area" id="optionArea">
+            <h3>Select a service to view its options</h3>
+        </div>
+    </div>
+</section>
+
+<!-- PAYMENT SUMMARY -->
+
+<section id="total">
+    <div class="container">
+        <h2>Payment Summary</h2>
+
+        <div class="summary">
+
+            <p><b>Selected Event:</b>
+                <span id="totalEvent">Not selected</span>
+            </p>
+
+            <p><b>Event Amount:</b>
+                ₹<span id="eventPrice">0</span>
+            </p>
+
+            <hr>
+
+            <h3>Selected Services</h3>
+            <div id="selectedServiceList">
+                <p>No services selected</p>
+            </div>
+
+            <hr>
+
+            <p><b>Service Amount:</b>
+                ₹<span id="servicePrice">0</span>
+            </p>
+
+            <p><b>Selected Package:</b>
+                <span id="totalPackage">Not selected</span>
+            </p>
+
+            <p><b>Package Discount:</b>
+                <span id="packageDiscountRate">0%</span>
+                - ₹<span id="packageDiscount">0</span>
+            </p>
+
+            <hr>
+
+            <h3>Final Total: ₹<span id="finalTotal">0</span></h3>
+
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING -->
+
+<section id="booking">
+    <div class="container">
+        <h2>Book Your Event</h2>
+
+        <div id="receipt"></div>
+
+        <div class="form-box">
+            <form onsubmit="bookEvent(event)">
+
+                <input type="text" id="customerName"
+                placeholder="Customer Name" required>
+
+                <input type="email" id="customerEmail"
+                placeholder="Email Address" required>
+
+                <input type="tel" id="customerPhone"
+                placeholder="Phone Number" required>
+
+                <label>Event Date</label>
+                <input type="date" id="eventDate" required>
+
+                <input type="text" id="eventLocation"
+                placeholder="Event Location" required>
+
+                <textarea id="requirements"
+                placeholder="Additional Requirements"></textarea>
+
+                <button type="submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+    <div class="container">
+        <h2>Customer Reviews</h2>
+
+        <div class="form-box">
+            <form onsubmit="addReview(event)">
+
+                <input type="text" id="reviewName"
+                placeholder="Your Name" required>
+
+                <label>Rating</label>
+                <select id="reviewRating">
+                    <option value="5">5 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="2">2 Stars</option>
+                    <option value="1">1 Star</option>
+                </select>
+
+                <textarea id="reviewMessage"
+                placeholder="Write Your Review" required></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+        </div>
+
+        <div id="reviewList" class="option-area"></div>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about">
+    <div class="container">
+
+        <h2>About AYSHA Events</h2>
+
+        <div class="about-content">
+
+            <h3>Who We Are</h3>
+
+            <p>
+                Welcome to AYSHA Events! We are an event planning
+                project created to make event planning simple and easy.
+                Our website helps users explore different events,
+                packages and services in one place.
+            </p>
+
+            <p>
+                From weddings and birthdays to engagements,
+                receptions and other special occasions, our aim
+                is to help people plan their memorable moments.
+            </p>
+
+            <h3>Our Mission</h3>
+
+            <p>
+                Our mission is to make event planning easy,
+                affordable and convenient for everyone.
+                We aim to provide different event services
+                and choices according to people's needs.
+            </p>
+
+            <h3>Our Vision</h3>
+
+            <p>
+                Our vision is to help people create happy
+                memories through simple event planning.
+                We want every celebration to be special
+                and memorable.
+            </p>
+
+        </div>
+
+        <div class="about-boxes">
+
+            <div class="about-card">
+                <h3>Our Events</h3>
+                <p>
+                    Wedding, Birthday, Engagement, Reception,
+                    Baby Shower and more celebrations.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Our Services</h3>
+                <p>
+                    Photography, Catering, Mehndi, Decoration,
+                    Makeup, DJ, Travel and Cake services.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Affordable Planning</h3>
+                <p>
+                    Different packages and service options
+                    to help users plan according to their budget.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="about-content" style="margin-top:20px;">
+
+            <h3>Why Choose AYSHA Events?</h3>
+
+            <p>✓ Different event options in one website.</p>
+            <p>✓ Multiple service choices.</p>
+            <p>✓ Basic, Standard and Premium packages.</p>
+            <p>✓ Easy booking form.</p>
+            <p>✓ Payment summary and booking receipt.</p>
+            <p>✓ Customer review section.</p>
+
+            
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+        <h2>Contact Us</h2>
+
+        <div class="option-area" style="text-align:center;">
+            <p><b>Address:</b> 12, North Street, Rajapalayam, Virudhunagar</p>
+            <p><b>Phone:</b> 7860068700</p>
+            <p><b>Email:</b> aysha@gmail.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2 style="color:white;">AYSHA Events</h2>
+    <p>Create Beautiful Memories</p>
+    <p>Address: 12, North Street, Rajapalayam, Virudhunagar</p>
+    <p>Phone: 7860068700</p>
+    <p>Email: aysha@gmail.com</p>
+
+    <p>
+        <a href="https://www.instagram.com/ysha/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="https://wa.me/917860068700" target="_blank">WhatsApp</a>
+    </p>
+
+    <p>© 2026 AYSHA Events. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script>
+
+/* LOGIN AND REGISTER */
+
+function showRegister() {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("registerPage").style.display = "flex";
+}
+
+function showLogin() {
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}
+
+function register(event) {
+    event.preventDefault();
+
+    var name = document.getElementById("regName").value;
+    var email = document.getElementById("regEmail").value;
+    var phone = document.getElementById("regPhone").value;
+    var password = document.getElementById("regPassword").value;
+    var confirm = document.getElementById("regConfirm").value;
+
+    if (password != confirm) {
+        alert("Password does not match!");
+        return;
+    }
+
+    var users = JSON.parse(localStorage.getItem("ayshaUsers")) || [];
+
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].email == email) {
+            alert("This email is already registered!");
+            return;
+        }
+    }
+
+    var user = {
+        name: name,
+        email: email,
+        phone: phone,
+        password: password
+    };
+
+    users.push(user);
+
+    localStorage.setItem("ayshaUsers", JSON.stringify(users));
+
+    alert("Registration Successful! Please Login.");
+    showLogin();
+}
+
+function login(event) {
+    event.preventDefault();
+
+    var email = document.getElementById("loginEmail").value;
+    var password = document.getElementById("loginPassword").value;
+
+    var users = JSON.parse(localStorage.getItem("ayshaUsers")) || [];
+    var foundUser = null;
+
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].email == email &&
+            users[i].password == password) {
+            foundUser = users[i];
+            break;
+        }
+    }
+
+    if (foundUser != null) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("registerPage").style.display = "none";
+        document.getElementById("website").style.display = "block";
+
+        document.getElementById("welcomeUser").innerText =
+        "Welcome " + foundUser.name;
+
+        localStorage.setItem("ayshaLoggedIn", JSON.stringify(foundUser));
+
+        alert("Login Successful!");
+    } else {
+        alert("Invalid Email or Password!");
+    }
+}
+
+function logout() {
+    localStorage.removeItem("ayshaLoggedIn");
+
+    document.getElementById("website").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+}
+
+/* WEBSITE DATA */
+
+var selectedEvent = "";
+var eventAmount = 0;
+
+var selectedPackage = "";
+var packageDiscountRate = 0;
+
+var selectedServices = [];
+
+var guestCount = 0;
+var decorationStyle = "";
+var currentFoodType = "";
+
+/* EVENT SELECTION */
+
+function chooseEvent(name, price, card) {
+    selectedEvent = name;
+    eventAmount = price;
+
+    var cards = document.querySelectorAll("#events .card");
+
+    for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove("selected");
+    }
+
+    card.classList.add("selected");
+
+    document.getElementById("eventMessage").innerText =
+    name + " Selected Successfully!";
+
+    calculateTotal();
+}
+
+/* PACKAGE SELECTION */
+
+function choosePackage(name, discount, card) {
+    selectedPackage = name;
+    packageDiscountRate = discount;
+
+    var cards = document.querySelectorAll("#packages .card");
+
+    for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove("selected");
+    }
+
+    card.classList.add("selected");
+
+    document.getElementById("packageMessage").innerText =
+    name + " Package Selected - " + discount + "% Discount";
+
+    calculateTotal();
+}
+
+/* SERVICE OPTIONS */
+
+var serviceOptions = {
+
+    "Photography": [
+        ["Full Event Day Photography (Photo + Video)",15000],
+        ["Pre-Event Photoshoot",5000],
+        ["Post-Event Photoshoot",5000],
+        ["Drone Photography",7000]
+    ],
+
+    "Food Catering": [
+        ["South Indian Veg",250],
+        ["North Indian Veg",300],
+        ["Andhra Veg",280],
+        ["Chinese Veg",320],
+        ["Continental Veg",350],
+        ["South Indian Non-Veg",350],
+        ["North Indian Non-Veg",400],
+        ["Andhra Non-Veg",380],
+        ["Chinese Non-Veg",420],
+        ["Continental Non-Veg",450]
+    ],
+
+    "Mehndi": [
+        ["Mandala Full Hand Mehndi",3000],
+        ["Indian Full Hand Mehndi",4000],
+        ["Arabic Full Hand Mehndi",3500],
+        ["Bridal Full Hand Mehndi",6000],
+        ["Rajasthani Full Hand Mehndi",5000],
+        ["Indo-Arabic Full Hand Mehndi",4500]
+    ],
+
+    "DJ and Music": [
+        ["DJ Music",8000],
+        ["Tamil Music",3000],
+        ["Hindi Music",3000],
+        ["English Music",3000],
+        ["Malayalam Music",3000],
+        ["Mixed Music",5000]
+    ],
+
+    "Decoration": [
+        ["Flower Decoration",10000],
+        ["Cloth Decoration",8000],
+        ["Balloon Decoration",5000],
+        ["Stage Decoration",12000],
+        ["Entrance Decoration",7000],
+        ["Light Decoration",8000],
+        ["Floral Stage Decoration",18000],
+        ["Theme Decoration",15000]
+    ],
+
+    "Travel": [
+        ["Car",3000],
+        ["Van",5000],
+        ["Mini Bus",8000],
+        ["Bus",12000]
+    ],
+
+    "Makeup Artist": [
+        ["Simple Makeup",3000],
+        ["Party Makeup",5000],
+        ["Bridal Makeup",12000],
+        ["Professional Makeup",8000]
+    ],
+
+    "Event Helpers": [
+        ["Food Distribution",3000],
+        ["Chair Arrangement",2000],
+        ["Both Services",4500],
+        ["Cleaning Helpers",3000],
+        ["Event Management Helpers",5000]
+    ],
+
+    "Cake": [
+        ["Chocolate Cake",1500],
+        ["Vanilla Cake",1200],
+        ["Black Forest Cake",1800],
+        ["Red Velvet Cake",2000],
+        ["Butterscotch Cake",1700],
+        ["Custom Design Cake",3000]
+    ]
+
+};
+
+/* SHOW SERVICE OPTIONS */
+
+function showService(service) {
+
+    var area = document.getElementById("optionArea");
+    var html = "<h3>" + service + " Options</h3>";
+
+    if (service == "Food Catering") {
+
+        html += "<p>Choose Food Type</p>";
+
+        html += '<label><input type="radio" name="foodType" value="Veg" onchange="changeFoodType(\'Veg\')" style="width:auto;"> Veg</label>';
+
+        html += '<label><input type="radio" name="foodType" value="Non-Veg" onchange="changeFoodType(\'Non-Veg\')" style="width:auto;"> Non-Veg</label>';
+
+        html += "<p>Number of Guests</p>";
+
+        html += '<input type="number" id="guestInput" min="1" value="' + guestCount + '" onchange="changeGuests()">';
+
+        html += "<p>Food price is calculated per person.</p>";
+    }
+
+    if (service == "Decoration") {
+
+        html += "<p>Choose Decoration Style</p>";
+
+        html += '<button onclick="chooseDecorationStyle(\'Simple\')">Simple</button>';
+
+        html += '<button onclick="chooseDecorationStyle(\'Grand\')">Grand</button>';
+
+        html += '<button onclick="chooseDecorationStyle(\'Royal\')">Royal</button>';
+
+        if (decorationStyle != "") {
+            html += "<p>" + decorationStyle + " Decoration Selected</p>";
+        }
+    }
+
+    var options = serviceOptions[service];
+
+    for (var i = 0; i < options.length; i++) {
+
+        var optionName = options[i][0];
+        var optionPrice = options[i][1];
+        var showOption = true;
+
+        if (service == "Food Catering") {
+
+            if (currentFoodType == "") {
+                showOption = false;
+            } else if (currentFoodType == "Veg" && i > 4) {
+                showOption = false;
+            } else if (currentFoodType == "Non-Veg" && i < 5) {
+                showOption = false;
+            }
+        }
+
+        if (service == "Decoration" && decorationStyle == "") {
+            showOption = false;
+        }
+
+        if (showOption) {
+
+            var checked = "";
+
+            for (var j = 0; j < selectedServices.length; j++) {
+                if (selectedServices[j].name == optionName) {
+                    checked = "checked";
+                }
+            }
+
+            html += '<div class="option-item">';
+            html += '<label>';
+            html += '<input type="checkbox" ' + checked +
+            ' onchange="chooseOption(\'' + optionName + '\',' +
+            optionPrice + ',this)">';
+            html += optionName + " - ₹" + optionPrice;
+
+            if (service == "Food Catering") {
+                html += " / person";
+            }
+
+            html += '</label>';
+            html += '</div>';
+        }
+    }
+
+    area.innerHTML = html;
+
+    if (service == "Food Catering" && currentFoodType != "") {
+        document.querySelector('input[name="foodType"][value="' +
+        currentFoodType + '"]').checked = true;
+    }
+}
+
+/* FOOD TYPE */
+
+function changeFoodType(type) {
+
+    currentFoodType = type;
+
+    for (var i = selectedServices.length - 1; i >= 0; i--) {
+        if (selectedServices[i].category == "Food Catering") {
+            selectedServices.splice(i, 1);
+        }
+    }
+
+    showService("Food Catering");
+    calculateTotal();
+}
+
+/* GUEST COUNT */
+
+function changeGuests() {
+
+    guestCount = Number(document.getElementById("guestInput").value);
+
+    calculateTotal();
+}
+
+/* DECORATION STYLE */
+
+function chooseDecorationStyle(style) {
+
+    decorationStyle = style;
+
+    for (var i = selectedServices.length - 1; i >= 0; i--) {
+        if (selectedServices[i].category == "Decoration") {
+            selectedServices.splice(i, 1);
+        }
+    }
+
+    showService("Decoration");
+    calculateTotal();
+}
+
+/* SELECT SERVICE */
+
+function chooseOption(name, price, checkbox) {
+
+    var found = false;
+
+    for (var i = 0; i < selectedServices.length; i++) {
+
+        if (selectedServices[i].name == name) {
+            found = true;
+
+            if (checkbox.checked == false) {
+                selectedServices.splice(i, 1);
+            }
+
+            break;
+        }
+    }
+
+    if (checkbox.checked && found == false) {
+
+        var category = "";
+
+        for (var service in serviceOptions) {
+            for (var j = 0; j < serviceOptions[service].length; j++) {
+                if (serviceOptions[service][j][0] == name) {
+                    category = service;
+                }
+            }
+        }
+
+        selectedServices.push({
+            name: name,
+            price: price,
+            category: category
+        });
+    }
+
+    calculateTotal();
+}
+
+/* PAYMENT SUMMARY */
+
+function calculateTotal() {
+
+    var serviceTotal = 0;
+    var serviceList = "";
+
+    for (var i = 0; i < selectedServices.length; i++) {
+
+        var price = selectedServices[i].price;
+
+        if (selectedServices[i].category == "Food Catering") {
+            price = price * guestCount;
+        }
+
+        serviceTotal += price;
+
+        serviceList +=
+        '<div class="summary-line">' +
+        '<span>' + selectedServices[i].name + '</span>' +
+        '<span>₹' + price + '</span>' +
+        '</div>';
+    }
+
+    if (selectedServices.length == 0) {
+        serviceList = "<p>No services selected</p>";
+    }
+
+    var packageDiscount =
+    serviceTotal * packageDiscountRate / 100;
+
+    var finalTotal = eventAmount + serviceTotal - packageDiscount;
+
+    document.getElementById("totalEvent").innerText =
+    selectedEvent || "Not selected";
+
+    document.getElementById("eventPrice").innerText =
+    eventAmount;
+
+    document.getElementById("selectedServiceList").innerHTML =
+    serviceList;
+
+    document.getElementById("servicePrice").innerText =
+    serviceTotal;
+
+    document.getElementById("totalPackage").innerText =
+    selectedPackage || "Not selected";
+
+    document.getElementById("packageDiscountRate").innerText =
+    packageDiscountRate + "%";
+
+    document.getElementById("packageDiscount").innerText =
+    packageDiscount;
+
+    document.getElementById("finalTotal").innerText =
+    finalTotal;
+}
+
+/* BOOKING */
+
+function bookEvent(event) {
+
+    event.preventDefault();
+
+    if (selectedEvent == "") {
+        alert("Please select an event!");
+        return;
+    }
+
+    if (selectedPackage == "") {
+        alert("Please select a package!");
+        return;
+    }
+
+    if (selectedServices.length == 0) {
+        alert("Please select at least one service!");
+        return;
+    }
+
+    var foodSelected = false;
+
+    for (var i = 0; i < selectedServices.length; i++) {
+        if (selectedServices[i].category == "Food Catering") {
+            foodSelected = true;
+        }
+    }
+
+    if (foodSelected && guestCount <= 0) {
+        alert("Please enter the number of guests!");
+        return;
+    }
+
+    calculateTotal();
+
+    var name = document.getElementById("customerName").value;
+    var email = document.getElementById("customerEmail").value;
+    var phone = document.getElementById("customerPhone").value;
+    var date = document.getElementById("eventDate").value;
+    var location = document.getElementById("eventLocation").value;
+    var requirements = document.getElementById("requirements").value;
+
+    var serviceTotal = 0;
+    var serviceNames = [];
+    var serviceDetails = "";
+
+    for (var i = 0; i < selectedServices.length; i++) {
+
+        var price = selectedServices[i].price;
+
+        if (selectedServices[i].category == "Food Catering") {
+            price = price * guestCount;
+        }
+
+        serviceTotal += price;
+
+        serviceNames.push(selectedServices[i].name);
+
+        serviceDetails +=
+        "<p>" + selectedServices[i].name + " - ₹" + price + "</p>";
+    }
+
+    var packageDiscount =
+    serviceTotal * packageDiscountRate / 100;
+
+    var finalTotal = eventAmount + serviceTotal - packageDiscount;
+
+    var booking = {
+        name: name,
+        email: email,
+        phone: phone,
+        date: date,
+        location: location,
+        event: selectedEvent,
+        eventAmount: eventAmount,
+        package: selectedPackage,
+        services: serviceNames,
+        serviceAmount: serviceTotal,
+        packageDiscount: packageDiscount,
+        total: finalTotal,
+        requirements: requirements
+    };
+
+    var bookings =
+    JSON.parse(localStorage.getItem("ayshaBookings")) || [];
+
+    bookings.push(booking);
+
+    localStorage.setItem("ayshaBookings", JSON.stringify(bookings));
+
+    var receipt = document.getElementById("receipt");
+
+    receipt.style.display = "block";
+
+    receipt.innerHTML = `
+        <h2>AYSHA Events - Booking Receipt</h2>
+
+        <p><b>Customer:</b> ${name}</p>
+        <p><b>Email:</b> ${email}</p>
+        <p><b>Phone:</b> ${phone}</p>
+        <p><b>Event Date:</b> ${date}</p>
+        <p><b>Location:</b> ${location}</p>
+
+        <hr>
+
+        <p><b>Event:</b> ${selectedEvent} - ₹${eventAmount}</p>
+        <p><b>Package:</b> ${selectedPackage}</p>
+
+        <h3>Selected Services</h3>
+        ${serviceDetails}
+
+        <hr>
+
+        <p><b>Service Amount:</b> ₹${serviceTotal}</p>
+        <p><b>Package Discount:</b> ₹${packageDiscount}</p>
+
+        <hr>
+
+        <h3>Final Amount: ₹${finalTotal}</h3>
+
+        <p><b>Additional Requirements:</b> ${requirements}</p>
+
+        <p>Thank you for choosing AYSHA Events!</p>
+
+        <button onclick="window.print()">Print Receipt</button>
+    `;
+
+    alert("Your booking has been saved!");
+}
+
+/* CUSTOMER REVIEWS */
+
+function addReview(event) {
+
+    event.preventDefault();
+
+    var name = document.getElementById("reviewName").value;
+    var rating = document.getElementById("reviewRating").value;
+    var message = document.getElementById("reviewMessage").value;
+
+    var review = {
+        name: name,
+        rating: rating,
+        message: message
+    };
+
+    var reviews =
+    JSON.parse(localStorage.getItem("ayshaReviews")) || [];
+
+    reviews.push(review);
+
+    localStorage.setItem("ayshaReviews", JSON.stringify(reviews));
+
+    document.getElementById("reviewName").value = "";
+    document.getElementById("reviewMessage").value = "";
+
+    displayReviews();
+
+    alert("Thank you for your review!");
+}
+
+/* DISPLAY REVIEWS */
+
+function displayReviews() {
+
+    var reviews =
+    JSON.parse(localStorage.getItem("ayshaReviews")) || [];
+
+    var list = document.getElementById("reviewList");
+
+    list.innerHTML = "<h3>Customer Feedback</h3>";
+
+    if (reviews.length == 0) {
+        list.innerHTML += "<p>No reviews yet.</p>";
+    }
+
+    for (var i = 0; i < reviews.length; i++) {
+
+        var stars = "";
+
+        for (var j = 0; j < Number(reviews[i].rating); j++) {
+            stars += "★";
+        }
+
+        list.innerHTML += `
+            <div class="option-item">
+                <h3>${reviews[i].name}</h3>
+                <p style="color:#d49b28;">${stars}</p>
+                <p>${reviews[i].message}</p>
+            </div>
+        `;
+    }
+}
+
+/* CHECK LOGIN STATUS */
+
+var savedLogin = JSON.parse(localStorage.getItem("ayshaLoggedIn"));
+
+if (savedLogin != null) {
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("website").style.display = "block";
+
+    document.getElementById("welcomeUser").innerText =
+    "Welcome " + savedLogin.name;
+}
+
+/* LOAD REVIEWS */
+
+displayReviews();
+
+</script>
+
+</body>
+</html>
